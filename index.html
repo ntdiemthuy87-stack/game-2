@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Bài Tập - Biệt Đội Hóa Học</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #E6F4F1;
+        }
+        .comic-border { border: 3px solid #84C5C5; }
+        .inner-border { border: 2px solid #F5C69D; }
+        .btn-comic {
+            border-bottom: 4px solid rgba(0,0,0,0.2);
+            transition: all 0.1s;
+        }
+        .btn-comic:active {
+            border-bottom: 0px;
+            transform: translateY(4px);
+        }
+        /* Loading spinner */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #F97316;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8 relative">
+
+    <!-- Thẻ chứa chính (Card) -->
+    <div class="max-w-4xl w-full bg-white rounded-[2rem] comic-border shadow-xl overflow-hidden relative">
+        
+        <!-- Header -->
+        <div class="bg-[#F8D6B3] px-6 py-4 flex items-center justify-center relative border-b-3 border-[#84C5C5]">
+            <span class="text-3xl absolute left-6 hidden sm:block">🦸‍♂️</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-800 text-center tracking-wide flex items-center gap-3">
+                <span>🌈</span> PHIẾU BÀI TẬP SỐ 2: GIẢI MÃ MẬT THƯ <span>🌈</span>
+            </h1>
+            <span class="text-3xl absolute right-6 hidden sm:block">🦸‍♀️</span>
+        </div>
+
+        <!-- 0. Màn hình Loading hệ thống -->
+        <div id="loading-screen" class="p-16 flex flex-col items-center justify-center">
+            <div class="loader mb-4"></div>
+            <p class="text-lg font-bold text-gray-500 animate-pulse">Đang kết nối hệ thống chỉ huy...</p>
+        </div>
+
+        <!-- 1. Màn hình Đăng nhập Nhóm -->
+        <div id="login-screen" class="hidden p-8 sm:p-16 flex flex-col items-center justify-center">
+            <h2 class="text-3xl font-extrabold text-blue-700 mb-2 text-center">Sẵn sàng làm nhiệm vụ?</h2>
+            <p class="text-gray-600 mb-8 text-center text-lg font-medium">Nhập tên nhóm của bạn để bắt đầu tính giờ giải mã mật thư nhé!</p>
+            
+            <input type="text" id="team-name" placeholder="Ví dụ: Nhóm Siêu Nhân Trái Đất..." class="w-full max-w-md px-5 py-4 rounded-2xl border-2 border-blue-300 focus:border-orange-500 focus:outline-none text-xl text-center font-bold text-gray-800 mb-6 shadow-sm bg-[#FDF6EE]">
+            
+            <button id="start-btn" class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-bold py-4 px-10 rounded-2xl shadow-md btn-comic">
+                🚀 Bắt đầu ngay
+            </button>
+        </div>
+
+        <!-- 2. Màn hình Game -->
+        <div id="game-screen" class="hidden p-6 sm:p-8">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-gray-800">Bài 1: Phân loại nguồn gốc "Siêu năng lực"</h2>
+                <div class="bg-orange-100 px-4 py-2 rounded-xl border border-orange-300 font-bold text-orange-600">
+                    ⏱️ Đang tính giờ...
+                </div>
+            </div>
+            
+            <p class="text-lg text-gray-700 mb-6 font-medium italic">
+                Hãy nối tương ứng thông tin trên <span class="text-orange-600 font-bold">Cột A</span> với <span class="text-blue-600 font-bold">Cột B</span>. 
+                STT ứng với Cột A được nối với Cột B sẽ là chữ cái điền vào STT tương ứng trong mật thư.
+            </p>
+
+            <div class="flex flex-col md:flex-row gap-6 mb-8">
+                <!-- Cột A -->
+                <div class="flex-1 bg-[#FDF6EE] rounded-2xl inner-border overflow-hidden shadow-sm">
+                    <div class="bg-[#F5C69D] text-center py-2 font-bold text-gray-800 text-lg">Cột A (STT)</div>
+                    <ul class="p-4 space-y-4 text-gray-800 font-medium">
+                        <li class="flex gap-3 items-start"><span class="bg-white px-3 py-1 rounded-lg shadow-sm border border-orange-200 font-bold shrink-0 text-orange-600">1, 5</span><span class="pt-1">Tên thay thế của dẫn xuất halogen</span></li>
+                        <li class="flex gap-3 items-start"><span class="bg-white px-3 py-1 rounded-lg shadow-sm border border-orange-200 font-bold shrink-0 text-orange-600">2, 6</span><span class="pt-1">Mạch carbon được ưu tiên đánh số từ phía</span></li>
+                        <li class="flex gap-3 items-start"><span class="bg-white px-3 py-1 rounded-lg shadow-sm border border-orange-200 font-bold shrink-0 text-orange-600">3, 7</span><span class="pt-1">Tên thay thế của CH<sub>3</sub>-CH<sub>2</sub>-CH<sub>2</sub>-Cl là</span></li>
+                        <li class="flex gap-3 items-start"><span class="bg-white px-3 py-1 rounded-lg shadow-sm border border-orange-200 font-bold shrink-0 text-orange-600">4</span><span class="pt-1">Tên thay thế của Br-CH<sub>2</sub>-CH<sub>2</sub>-Br là</span></li>
+                        <li class="flex gap-3 items-start"><span class="bg-white px-3 py-1 rounded-lg shadow-sm border border-orange-200 font-bold shrink-0 text-orange-600">8</span><span class="pt-1">Nếu có liên kết bội thì ưu tiên đánh số</span></li>
+                    </ul>
+                </div>
+
+                <!-- Cột B -->
+                <div class="flex-1 bg-[#FDF6EE] rounded-2xl inner-border overflow-hidden shadow-sm">
+                    <div class="bg-[#F5C69D] text-center py-2 font-bold text-gray-800 text-lg">Cột B (Ký tự)</div>
+                    <ul class="p-4 space-y-4 text-gray-800 font-medium">
+                        <li class="flex justify-between items-center bg-white p-2 rounded-xl shadow-sm border border-orange-100"><span>gần nhóm thế hơn</span><span class="font-bold text-blue-600 text-lg ml-2">(A)</span></li>
+                        <li class="flex justify-between items-center bg-white p-2 rounded-xl shadow-sm border border-orange-100"><span>từ phía gần liên kết bội</span><span class="font-bold text-blue-600 text-lg ml-2">(N)</span></li>
+                        <li class="flex justify-between items-center bg-white p-2 rounded-xl shadow-sm border border-orange-100"><span>Vị trí nhóm thế + Tên nhóm halogeno + ...</span><span class="font-bold text-blue-600 text-lg ml-2">(P)</span></li>
+                        <li class="flex justify-between items-center bg-white p-2 rounded-xl shadow-sm border border-orange-100"><span>Tên hydrocarbon + halide</span><span class="font-bold text-blue-600 text-lg ml-2">(P)</span></li>
+                        <li class="flex justify-between items-center bg-white p-2 rounded-xl shadow-sm border border-orange-100"><span>1-chloropropane</span><span class="font-bold text-blue-600 text-lg ml-2">(H)</span></li>
+                        <li class="flex justify-between items-center bg-white p-2 rounded-xl shadow-sm border border-orange-100"><span>1,2-dibromobutane</span><span class="font-bold text-blue-600 text-lg ml-2">(D)</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Kết quả Mật thư -->
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-5 flex flex-col items-center gap-6">
+                <div class="text-xl font-bold flex items-center gap-2 text-gray-800 w-full justify-center">
+                    <span class="text-2xl">👉</span> Điền kết quả mật thư vào đây:
+                </div>
+                
+                <div class="flex flex-wrap gap-2 sm:gap-3 justify-center" id="inputs-container">
+                    <div class="flex flex-col items-center gap-1"><span class="text-sm font-bold text-gray-500">1</span><input type="text" maxlength="1" class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl font-bold text-blue-700 uppercase rounded-lg border-2 border-blue-300 focus:border-orange-400 focus:outline-none shadow-inner"></div>
+                    <div class="flex flex-col items-center gap-1"><span class="text-sm font-bold text-gray-500">2</span><input type="text" maxlength="1" class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl font-bold text-blue-700 uppercase rounded-lg border-2 border-blue-300 focus:border-orange-400 focus:outline-none shadow-inner"></div>
+                    <div class="flex flex-col items-center gap-1"><span class="text-sm font-bold text-gray-500">3</span><input type="text" maxlength="1" class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl font-bold text-blue-700 uppercase rounded-lg border-2 border-blue-300 focus:border-orange-400 focus:outline-none shadow-inner"></div>
+                    <div class="flex flex-col items-center gap-1"><span class="text-sm font-bold text-gray-500">4</span><input type="text" maxlength="1" class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl font-bold text-blue-700 uppercase rounded-lg border-2 border-blue-300 focus:border-orange-400 focus:outline-none shadow-inner"></div>
+                    <div class="flex flex-col items-center gap-1"><span class="text-sm font-bold text-gray-500">5</span><input type="text" maxlength="1" class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl font-bold text-blue-700 uppercase rounded-lg border-2 border-blue-300 focus:border-orange-400 focus:outline-none shadow-inner"></div>
+                    <div class="flex flex-col items-center gap-1"><span class="text-sm font-bold text-gray-500">6</span><input type="text" maxlength="1" class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl font-bold text-blue-700 uppercase rounded-lg border-2 border-blue-300 focus:border-orange-400 focus:outline-none shadow-inner"></div>
+                    <div class="flex flex-col items-center gap-1"><span class="text-sm font-bold text-gray-500">7</span><input type="text" maxlength="1" class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl font-bold text-blue-700 uppercase rounded-lg border-2 border-blue-300 focus:border-orange-400 focus:outline-none shadow-inner"></div>
+                    <div class="flex flex-col items-center gap-1"><span class="text-sm font-bold text-gray-500">8</span><input type="text" maxlength="1" class="w-10 h-10 sm:w-12 sm:h-12 text-center text-xl font-bold text-blue-700 uppercase rounded-lg border-2 border-blue-300 focus:border-orange-400 focus:outline-none shadow-inner"></div>
+                </div>
+
+                <button id="submit-btn" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold py-3 px-12 rounded-2xl shadow-md btn-comic">
+                    ✅ Nộp bài ngay
+                </button>
+            </div>
+        </div>
+
+        <!-- 3. Màn hình Bảng Xếp Hạng -->
+        <div id="leaderboard-screen" class="hidden p-6 sm:p-8">
+            <h2 class="text-2xl font-extrabold text-gray-800 mb-6 text-center flex items-center justify-center gap-2">
+                🏆 BẢNG VÀNG THÀNH TÍCH 🏆
+            </h2>
+            
+            <div class="bg-white rounded-2xl border-2 border-gray-200 overflow-hidden shadow-sm">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-orange-100 text-orange-800 text-lg">
+                            <th class="p-4 font-bold text-center border-b-2 border-orange-200 w-20">Hạng</th>
+                            <th class="p-4 font-bold border-b-2 border-orange-200">Tên Biệt Đội</th>
+                            <th class="p-4 font-bold text-center border-b-2 border-orange-200 w-32">Thời gian</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body" class="text-gray-700 text-lg font-medium">
+                        <!-- Dữ liệu được nạp vào đây -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-6 text-center">
+                <button id="play-again-btn" class="text-blue-600 font-bold underline hover:text-blue-800">Chơi lại / Nhóm khác</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thông báo Custom (Thay thế cho alert) -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/60 hidden flex items-center justify-center z-50 p-4 transition-opacity">
+        <div class="bg-white rounded-3xl p-8 text-center shadow-2xl comic-border max-w-sm w-full transform transition-transform scale-95" id="modal-content">
+            <div class="text-5xl mb-4" id="modal-icon">⚠️</div>
+            <p id="modal-message" class="text-xl font-bold text-gray-800 mb-6 leading-relaxed"></p>
+            <button id="modal-close" class="bg-orange-500 hover:bg-orange-600 text-white text-lg font-bold py-3 px-8 rounded-xl w-full btn-comic">Đã hiểu!</button>
+        </div>
+    </div>
+
+    <!-- Firebase Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Khởi tạo Firebase từ môi trường
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // Biến trạng thái
+        let currentUser = null;
+        let startTime = 0;
+        let teamName = "";
+        let unsubscribeLeaderboard = null;
+
+        // Quản lý Modal
+        function showModal(message, icon = "⚠️") {
+            document.getElementById('modal-message').innerText = message;
+            document.getElementById('modal-icon').innerText = icon;
+            const modal = document.getElementById('custom-modal');
+            const content = document.getElementById('modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => content.classList.replace('scale-95', 'scale-100'), 10);
+        }
+
+        document.getElementById('modal-close').addEventListener('click', () => {
+            const modal = document.getElementById('custom-modal');
+            const content = document.getElementById('modal-content');
+            content.classList.replace('scale-100', 'scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 150);
+        });
+
+        // Chuyển màn hình
+        function switchScreen(screenId) {
+            ['loading-screen', 'login-screen', 'game-screen', 'leaderboard-screen'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // Logic Xác thực Người dùng
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("Lỗi đăng nhập:", error);
+                showModal("Lỗi kết nối máy chủ. Vui lòng tải lại trang!", "❌");
+            }
+        };
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+                switchScreen('login-screen');
+            }
+        });
+
+        initAuth(); // Kích hoạt auth ngay khi tải
+
+        // Xử lý Giao diện Nhập liệu Game (Tự động nhảy ô)
+        const inputs = document.querySelectorAll('#inputs-container input[type="text"]');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', function() {
+                if(this.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', function(e) {
+                if(e.key === 'Backspace' && this.value === '' && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Logic Bắt đầu trò chơi
+        document.getElementById('start-btn').addEventListener('click', () => {
+            const inputName = document.getElementById('team-name').value.trim();
+            if (!inputName) {
+                showModal("Bạn chưa nhập tên Biệt đội kìa!", "🤔");
+                return;
+            }
+            teamName = inputName;
+            startTime = Date.now();
+            
+            // Xóa dữ liệu cũ nếu chơi lại
+            inputs.forEach(i => i.value = '');
+            
+            switchScreen('game-screen');
+            inputs[0].focus();
+        });
+
+        // Logic Nộp bài
+        document.getElementById('submit-btn').addEventListener('click', async () => {
+            if (!currentUser) return;
+
+            // Kiểm tra đã điền đủ 8 ô chưa
+            let isValid = true;
+            let answer = "";
+            inputs.forEach(input => {
+                if (!input.value) isValid = false;
+                answer += input.value.toUpperCase();
+            });
+
+            if (!isValid) {
+                showModal("Đội bạn chưa giải mã đầy đủ 8 ký tự mật thư!", "🕵️‍♂️");
+                return;
+            }
+
+            const endTime = Date.now();
+            const timeTaken = Math.floor((endTime - startTime) / 1000); // Đổi ra giây
+            const btn = document.getElementById('submit-btn');
+
+            try {
+                btn.innerText = "⏳ Đang gửi...";
+                btn.disabled = true;
+
+                // Lưu lên Firestore
+                const leaderboardRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+                await addDoc(leaderboardRef, {
+                    teamName: teamName,
+                    timeTaken: timeTaken,
+                    answer: answer,
+                    timestamp: Date.now()
+                });
+
+                switchScreen('leaderboard-screen');
+                loadLeaderboard();
+                
+            } catch (error) {
+                console.error("Lỗi lưu dữ liệu:", error);
+                showModal("Có lỗi khi nộp bài. Vui lòng thử lại!", "❌");
+            } finally {
+                btn.innerHTML = "✅ Nộp bài ngay";
+                btn.disabled = false;
+            }
+        });
+
+        // Logic Tải và hiển thị Bảng xếp hạng (Real-time)
+        function loadLeaderboard() {
+            if (!currentUser) return;
+            
+            const leaderboardRef = collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+            
+            // Hủy lắng nghe cũ nếu có
+            if (unsubscribeLeaderboard) unsubscribeLeaderboard();
+
+            unsubscribeLeaderboard = onSnapshot(leaderboardRef, (snapshot) => {
+                const results = [];
+                snapshot.forEach(doc => results.push({ id: doc.id, ...doc.data() }));
+                
+                // Sắp xếp in-memory (Luật: Không dùng OrderBy trên truy vấn Firestore)
+                results.sort((a, b) => a.timeTaken - b.timeTaken);
+
+                const tbody = document.getElementById('leaderboard-body');
+                tbody.innerHTML = '';
+
+                if(results.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center italic text-gray-500">Chưa có đội nào hoàn thành.</td></tr>`;
+                    return;
+                }
+
+                results.forEach((row, index) => {
+                    const tr = document.createElement('tr');
+                    tr.className = index % 2 === 0 ? "bg-white" : "bg-orange-50/50";
+                    
+                    // Style huy chương cho top 3
+                    let rankDisplay = index + 1;
+                    if (index === 0) rankDisplay = "🥇";
+                    else if (index === 1) rankDisplay = "🥈";
+                    else if (index === 2) rankDisplay = "🥉";
+
+                    // Format thời gian
+                    const minutes = Math.floor(row.timeTaken / 60);
+                    const seconds = row.timeTaken % 60;
+                    const timeDisplay = minutes > 0 ? `${minutes}p ${seconds}s` : `${seconds} giây`;
+
+                    tr.innerHTML = `
+                        <td class="p-4 text-center font-extrabold text-xl">${rankDisplay}</td>
+                        <td class="p-4 font-bold text-blue-700">${row.teamName}</td>
+                        <td class="p-4 text-center font-bold text-orange-600">${timeDisplay}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }, (error) => {
+                console.error("Lỗi tải bảng xếp hạng:", error);
+            });
+        }
+
+        // Chơi lại
+        document.getElementById('play-again-btn').addEventListener('click', () => {
+            switchScreen('login-screen');
+            document.getElementById('team-name').value = '';
+            document.getElementById('team-name').focus();
+        });
+
+    </script>
+</body>
+</html>
